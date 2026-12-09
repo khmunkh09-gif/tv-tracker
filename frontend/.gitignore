@@ -1,0 +1,41 @@
+# ==========================================
+# Дэлгэрэнгүй: https://help.github.com/articles/ignoring-files/
+# ==========================================
+
+# 1. Сангууд (Dependencies)
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# 2. Next.js ба Build гаралтууд
+/.next/
+/out/
+/build
+
+# 3. Тестийн тайлан (Testing)
+/coverage
+
+# 4. Орчны нууц хувьсагчууд (Environment Variables)
+.env*
+
+# 5. Deployment (Vercel)
+.vercel
+
+# 6. TypeScript түр файлууд
+*.tsbuildinfo
+next-env.d.ts
+
+# 7. Лог файлууд (Debug Logs)
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# 8. Систем ба бусад түр файлууд (OS & Misc)
+.DS_Store
+*.pem

@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --app-bg: #080a0f;
+  --app-surface: #10131b;
+  --app-charcoal: #11141c;
+  --app-elevated: #191d27;
+  --app-border: #272b38;
+  --accent-rose: #f43f5e;
+  --accent-rose-hover: #e11d48;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --app-bg: #f4f6fb;
+  --app-surface: #ffffff;
+  --app-charcoal: #ffffff;
+  --app-elevated: #f1f3f8;
+  --app-border: #dce1ea;
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --border-subtle: rgba(24, 24, 27, 0.12);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings:
+      "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-dark);
+    border-radius: 9999px;
+
+    &:hover {
+      background: var(--color-accent-rose);
+    }
+  }
+
+  ::selection {
+    background: rgb(244 63 94 / 35%);
+    color: white;
+  }
+}
+
+@layer components {
+  .btn-primary-rose,
+  .btn-secondary-dark {
+    color: #ffffff;
+    font-weight: 600;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .btn-primary-rose {
+    background-color: var(--color-accent-rose);
+
+    &:hover {
+      background-color: var(--accent-rose-hover);
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-secondary-dark {
+    background-color: #1e2230;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    &:hover {
+      background-color: #2a3042;
+    }
+  }
+}
+
+html[data-theme="light"] .app-shell {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .app-shell.text-slate-100 {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .app-shell .text-white {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .app-shell :is(.text-slate-100, .text-slate-200, .text-slate-300) {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .app-shell :is(.text-slate-400, .text-slate-500) {
+  color: var(--text-muted);
+}
+
+html[data-theme="light"] .app-shell :is(
+  .bg-charcoal,
+  .bg-elevated,
+  .bg-surface-dark,
+  .bg-bg-dark,
+  .bg-obsidian
+) {
+  border-color: var(--app-border);
+}
+
+html[data-theme="light"] .app-shell [class*="border-white"] {
+  border-color: var(--app-border);
+}
+
+html[data-theme="light"] .app-header {
+  background-color: rgb(255 255 255 / 90%);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+}
+
+html[data-theme="light"] .app-header [class*="bg-white"] {
+  background-color: rgb(24 24 27 / 4%);
+}
+
+html[data-theme="light"] .app-header input {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] .app-header input::placeholder {
+  color: #71717a;
+}
+
+html[data-theme="light"] .bg-accent.text-white,
+html[data-theme="light"] .bg-rose-500.text-white,
+html[data-theme="light"] .bg-linear-to-br.text-white,
+html[data-theme="light"] .btn-primary-rose {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .media-poster .text-white,
+html[data-theme="light"] .cinemora-hero .text-white {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .cinemora-hero {
+  --color-bg-dark: #080a0f;
+  --color-surface-dark: #10131b;
+  --color-border-dark: #272b38;
+  --color-obsidian: #080a0f;
+  --color-charcoal: #11141c;
+  --color-elevated: #191d27;
+}
+
+html[data-theme="light"] .media-poster {
+  --color-bg-dark: #080a0f;
+  --color-surface-dark: #10131b;
+  --color-border-dark: #272b38;
+  --color-obsidian: #080a0f;
+  --color-charcoal: #11141c;
+  --color-elevated: #191d27;
+}
+
+html[data-theme="light"] .cinemora-hero :is(
+  .text-slate-100,
+  .text-slate-200,
+  .text-slate-300,
+  .text-slate-400
+),
+html[data-theme="light"] .media-poster :is(
+  .text-slate-100,
+  .text-slate-200,
+  .text-slate-300,
+  .text-slate-400
+) {
+  color: #e2e8f0;
+}
+
+html[data-theme="light"] .btn-secondary-dark {
+  border-color: var(--app-border);
+  background-color: var(--app-elevated);
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] select {
+  color: var(--text-primary);
+}
+
+html[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+html[data-theme="light"] .app-shell article > div:last-child {
+  background-color: rgb(24 24 27 / 3%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

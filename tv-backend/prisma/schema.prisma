@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Энэ модел нь хэрэглэгчийн library (номын жагсаалт, үзсэн хэрэг, episode) хадгална
+model UserLibrary {
+  id            String   @id @default(cuid())
+  clerkUserId   String   @unique @map("clerk_user_id")
+  watchlistIds  String[] @default([]) @map("watchlist_ids")
+  progress      Json     @default("{}")  // { "mediaId": progress }
+  episodes      Json     @default("{}")  // { "mediaId": { season, episode } }
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("user_libraries")
+}
+
+// Энэ модел нь хэрэглэгч өөртөө үүсгэсэн custom movie/TV show хадгална
+model CustomMedia {
+  id               String    @id @default(cuid())
+  clerkUserId      String    @map("clerk_user_id")
+  title            String    @db.VarChar(200)
+  type             MediaType
+  poster           String    @default("") @db.VarChar(2000)
+  backdrop         String    @default("") @db.VarChar(2000)
+  genres           String[]  @default([])
+  year             Int?
+  rating           Float     @default(0)
+  duration         String    @default("") @db.VarChar(100)
+  synopsis         String    @default("") @db.Text
+  tagline          String    @default("") @db.VarChar(500)
+  cast             String[]  @default([])
+  totalSeasons     Int       @default(1) @map("total_seasons")
+  episodesPerSeason Int      @default(8) @map("episodes_per_season")
+  isCustom         Boolean   @default(true) @map("is_custom")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  @@index([clerkUserId, createdAt], map: "custom_media_clerk_user_id_created_at_idx")
+  @@map("custom_media")
+}
+
+enum MediaType {
+  Movie
+  TV_Show
+}
